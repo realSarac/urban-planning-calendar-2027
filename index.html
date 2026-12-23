@@ -1757,6 +1757,91 @@ const upcoming=events.find(e=>new Date(year,e.month,e.endDay,23,59)>=new Date())
   order:1!important;
 }
 </style>
+
+<style id="final-desktop-overlap-fix">
+/* Fix the real cause of desktop overlap:
+   square date cells were wider than the fixed grid row height. */
+.shell #view.calendar .date-grid{
+  display:grid!important;
+  grid-template-columns:repeat(7,minmax(0,1fr))!important;
+  grid-template-rows:30px repeat(6,minmax(38px,auto))!important;
+  grid-auto-rows:minmax(38px,auto)!important;
+  align-items:stretch!important;
+  gap:3px!important;
+  overflow:visible!important;
+}
+.shell #view.calendar .day,
+.shell #view.calendar .empty{
+  width:100%!important;
+  height:100%!important;
+  min-height:38px!important;
+  max-height:none!important;
+  min-width:0!important;
+  aspect-ratio:auto!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  position:relative!important;
+  inset:auto!important;
+  transform:none!important;
+}
+.shell #view.calendar .day{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:2px!important;
+  padding:2px 0!important;
+  overflow:hidden!important;
+}
+.shell #view.calendar .day .day-gr{
+  display:block!important;
+  font-size:clamp(10px,1.05vw,15px)!important;
+  line-height:1.1!important;
+  white-space:nowrap!important;
+}
+.shell #view.calendar .day .day-hj{
+  display:block!important;
+  font-size:clamp(7px,.68vw,9px)!important;
+  line-height:1.05!important;
+  white-space:nowrap!important;
+}
+.shell #view.calendar .weekday{
+  height:100%!important;
+  min-width:0!important;
+  display:grid!important;
+  place-items:center!important;
+  overflow:hidden!important;
+}
+
+/* Same three-column layout everywhere; only scale cell typography on narrow screens. */
+.shell #view.calendar{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+}
+@media(max-width:700px){
+  .shell #view.calendar .date-grid{
+    grid-template-rows:22px repeat(6,minmax(27px,auto))!important;
+    grid-auto-rows:minmax(27px,auto)!important;
+    gap:2px!important;
+  }
+  .shell #view.calendar .day,
+  .shell #view.calendar .empty{min-height:27px!important}
+  .shell #view.calendar .day .day-gr{font-size:clamp(8px,2vw,11px)!important}
+  .shell #view.calendar .day .day-hj{font-size:clamp(5px,1.15vw,7px)!important}
+}
+
+/* Slightly smaller Hijri month names in the Journey of Impact cards,
+   so long Arabic names fit on one line. */
+.journey-view .station-info .station-hijri{
+  font-size:8px!important;
+  line-height:1.1!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:clip!important;
+  max-width:calc(100% - 20px)!important;
+  letter-spacing:0!important;
+}
+</style>
+
 </body>
 </html>
 
