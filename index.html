@@ -1281,18 +1281,10 @@ function arrangeJourney(root){
     }
     path.lineTo(points[points.length-1].x,points[points.length-1].y);
   }
-  const routes=[];
- let route=[stops[0]];
+  const route=[];
+  route.push(stops[0]);
  for(let i=0;i<stops.length-1;i++){
     const a=stops[i],b=stops[i+1];
-    const twoMonthCards=nodes[i]?.dataset.month!==undefined&&nodes[i+1]?.dataset.month!==undefined;
-    if(twoMonthCards&&Math.abs(a.y-b.y)<2){
-      // Leave a visual gap between month cards in the same row
-      // (e.g. April–May, July–August, October–November).
-      routes.push(route);
-      route=[b];
-      continue;
-    }
     if(i===stops.length-2){
       // Final leg: one rounded elbow ending at the vertical centre of the harvest card right edge.
       route.push({x:a.x,y:b.y},b);
@@ -1303,8 +1295,7 @@ function arrangeJourney(root){
       route.push({x:a.x,y:middleY},{x:b.x,y:middleY},b);
     }
  }
- routes.push(route);
- routes.forEach(roundedPolyline);
+  roundedPolyline(route);
  ctx.setLineDash([9,8]);
  ctx.strokeStyle='#789681';
  ctx.lineWidth=Math.max(5,Math.min(7,w*.009));
