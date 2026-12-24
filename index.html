@@ -2092,6 +2092,12 @@ const upcoming=events.find(e=>new Date(year,e.month,e.endDay,23,59)>=new Date())
   filter:blur(2px)!important;
   transform:scale(1.025)!important;
 }
+@media(min-width:551px) and (max-width:1366px){
+  .hero-art .art-arch img{
+    filter:blur(5px)!important;
+    transform:scale(1.075)!important;
+  }
+}
 /* Warm beige headline, with a subtly different beige subtitle tone. */
 .hero .hero-headline,
 .hero .hero-headline .hero-opening,
